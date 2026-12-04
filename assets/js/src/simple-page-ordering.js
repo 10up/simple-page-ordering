@@ -51,8 +51,7 @@ function update_simple_ordering_callback(response) {
 				}
 
 				// WordPress 7.1+ renders the depth dashes as aria-hidden spans before the
-				// title link (its primary column is a row header); older versions put
-				// them inside the link.
+				// title link; older versions put them inside the link.
 				const pads_outside_link =
 					document.querySelector(
 						'.wp-list-table .row-title[aria-describedby], .wp-list-table th.column-primary[scope="row"]',
