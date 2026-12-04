@@ -45,3 +45,6 @@ tests_add_filter(
 
 // Start up the WP testing environment.
 require $_test_root . '/includes/bootstrap.php';
+
+// Shared base class for the integration tests.
+require_once __DIR__ . '/Integration/ReorderTestCase.php';
