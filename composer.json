@@ -45,6 +45,9 @@
   "require-dev": {
     "wp-coding-standards/wpcs": "^3.0",
     "phpcompatibility/phpcompatibility-wp": "^3.0@dev",
-    "automattic/vipwpcs": "^3.0"
+    "automattic/vipwpcs": "^3.0",
+    "phpunit/phpunit": "^9.6@stable",
+    "yoast/phpunit-polyfills": "^4.0@stable",
+    "wp-phpunit/wp-phpunit": "^7.1@stable"
   }
 }
