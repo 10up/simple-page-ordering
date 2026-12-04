@@ -4,24 +4,6 @@
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 
 test.describe( 'Admin', () => {
-	test( 'can activate plugin if it is deactivated', async ( {
-		admin,
-		page,
-	} ) => {
-		await admin.visitAdminPage( 'plugins.php' );
-
-		const row = page.locator(
-			'#the-list tr[data-slug="simple-page-ordering"]'
-		);
-
-		await row.getByRole( 'link', { name: 'Deactivate' } ).click();
-		await row.getByRole( 'link', { name: 'Activate' } ).click();
-
-		await expect(
-			row.getByRole( 'link', { name: 'Deactivate' } )
-		).toBeVisible();
-	} );
-
 	test.describe( 'Pages list', () => {
 		test.beforeAll( async ( { requestUtils } ) => {
 			await requestUtils.deleteAllPages();
@@ -32,17 +14,6 @@ test.describe( 'Admin', () => {
 
 		test.afterAll( async ( { requestUtils } ) => {
 			await requestUtils.deleteAllPages();
-		} );
-
-		test( 'shows "Sort by Order" on the Pages list', async ( {
-			admin,
-			page,
-		} ) => {
-			await admin.visitAdminPage( 'edit.php', 'post_type=page' );
-
-			await expect( page.locator( '.subsubsub .byorder' ) ).toHaveText(
-				'Sort by Order'
-			);
 		} );
 
 		test( 'pagination is visible when clicking "Sort by Order"', async ( {

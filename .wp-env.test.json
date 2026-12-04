@@ -3,7 +3,7 @@
 	"testsEnvironment": false,
 	"port": 8889,
 	"core": null,
-	"plugins": [ ".", "./tests/e2e-plugins/enable-ordering-for-posts" ],
+	"plugins": [ ".", "./tests/e2e-plugins/enable-ordering-for-posts", "./tests/e2e-plugins/simple-page-ordering-e2e-helpers" ],
 	"config": {
 		"FS_METHOD": "direct",
 		"WP_DEBUG": true

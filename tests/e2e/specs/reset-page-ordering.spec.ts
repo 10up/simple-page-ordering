@@ -9,6 +9,8 @@ import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 import { dragRow } from '../utils/helpers';
 
 test.describe( 'Reset page order', () => {
+	let post: { id: number };
+
 	test.beforeEach( async ( { admin, requestUtils } ) => {
 		await requestUtils.deleteAllPages();
 
@@ -26,14 +28,34 @@ test.describe( 'Reset page order', () => {
 			} );
 		}
 
+		// Give a post a menu order. Posts are sortable through the
+		// enable-ordering-for-posts test plugin; the posts REST route does
+		// not accept a menu order, so order them through the plugin's route.
+		await requestUtils.deleteAllPosts();
+		const firstPost = await requestUtils.createPost( {
+			title: 'Post A',
+			status: 'publish',
+		} );
+		const secondPost = await requestUtils.createPost( {
+			title: 'Post B',
+			status: 'publish',
+		} );
+		await requestUtils.rest( {
+			method: 'POST',
+			path: '/simple-page-ordering/v1/page_ordering',
+			data: { id: secondPost.id, previd: false, nextid: firstPost.id },
+		} );
+		post = firstPost;
+
 		await admin.visitAdminPage( 'edit.php', 'post_type=page' );
 	} );
 
 	test.afterAll( async ( { requestUtils } ) => {
 		await requestUtils.deleteAllPages();
+		await requestUtils.deleteAllPosts();
 	} );
 
-	test( 'can reset pages order', async ( { page } ) => {
+	test( 'can reset pages order', async ( { admin, page } ) => {
 		const firstTitle = page
 			.locator( '.wp-list-table tbody tr' )
 			.nth( 0 )
@@ -71,5 +93,11 @@ test.describe( 'Reset page order', () => {
 
 		await expect( firstTitle ).toHaveText( 'Page 1' );
 		await expect( secondTitle ).toHaveText( 'Page 2' );
+
+		// Only the page order was reset: the post keeps its menu order.
+		await admin.visitAdminPage( 'edit.php' );
+		await expect(
+			page.locator( `#inline_${ post.id } .menu_order` )
+		).toHaveText( '2' );
 	} );
 } );

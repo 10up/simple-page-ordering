@@ -125,7 +125,7 @@ jobs:
         run: |
           cat > .wp-env.test.override.json <<'JSON'
           {
-            "plugins": [ "./release/simple-page-ordering", "./tests/e2e-plugins/enable-ordering-for-posts" ],
+            "plugins": [ "./release/simple-page-ordering", "./tests/e2e-plugins/enable-ordering-for-posts", "./tests/e2e-plugins/simple-page-ordering-e2e-helpers" ],
             "mappings": {
               "/wp-content/plugins/simple-page-ordering": "./release/simple-page-ordering"
             }
