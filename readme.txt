@@ -3,7 +3,7 @@ Contributors:      10up, jakemgold, welcher, helen, thinkoomph, jeffpaul
 Donate link:       http://10up.com/plugins/simple-page-ordering-wordpress/
 Tags:              order, re-order, ordering, page, menu order
 Requires at least: 6.9
-Tested up to:      7.1
+Tested up to:      7.2
 Stable tag:        2.8.1
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
