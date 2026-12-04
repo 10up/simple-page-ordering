@@ -50,14 +50,43 @@ function update_simple_ordering_callback(response) {
 					);
 				}
 
+				// WordPress 7.1+ renders the depth dashes as aria-hidden spans before the
+				// title link; older versions put them inside the link.
+				const pads_outside_link =
+					document.querySelector(
+						'.wp-list-table .row-title[aria-describedby], .wp-list-table th.column-primary[scope="row"]',
+					) !== null;
+
 				let dashes = 0;
-				while (dashes < new_pos[key].depth) {
+				while (!pads_outside_link && dashes < new_pos[key].depth) {
 					post_title = `&mdash; ${post_title}`;
 					dashes++;
 				}
 				const dom_row_title = inline_key.parentNode.querySelector('.row-title');
 				if (dom_row_title !== null && post_title !== null) {
 					dom_row_title.innerHTML = decodeEntities(post_title);
+
+					if (pads_outside_link) {
+						// Remove the current dashes, then add one per level of the new depth.
+						let previous = dom_row_title.previousSibling;
+						while (
+							previous !== null &&
+							(previous.nodeType === Node.TEXT_NODE ||
+								(previous.nodeName === 'SPAN' &&
+									previous.getAttribute('aria-hidden') === 'true'))
+						) {
+							const remove = previous;
+							previous = previous.previousSibling;
+							remove.remove();
+						}
+
+						for (let depth = 0; depth < new_pos[key].depth; depth++) {
+							const pad = document.createElement('span');
+							pad.setAttribute('aria-hidden', 'true');
+							pad.textContent = '—';
+							dom_row_title.before(pad, ' ');
+						}
+					}
 				}
 			} else if (dom_menu_order !== null) {
 				dom_menu_order.textContent = new_pos[key];

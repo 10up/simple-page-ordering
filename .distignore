@@ -2,9 +2,11 @@
 /.git
 /.github
 /.wordpress-org
+/artifacts
 /assets
 /bin
 /node_modules
+/release
 /tests
 /vendor
 
@@ -20,6 +22,7 @@
 /LICENSE.md
 /package-lock.json
 /package.json
+/phpunit.xml.dist
 /README.md
 /webpack.config.js
 /10up-lib/wp-compat-validation-tool/replace-namespace.sh
