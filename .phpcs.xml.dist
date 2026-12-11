@@ -18,5 +18,5 @@
 	<exclude-pattern>tests/</exclude-pattern>
 
 	<config name="minimum_supported_wp_version" value="6.8"/>
-	<config name="testVersion" value="7.4-"/>
+	<config name="testVersion" value="8.2-"/>
 </ruleset>
