@@ -64,7 +64,7 @@ This most likely means the AJAX request - the server side code - failed after yo
 
 `add_filter( 'simple_page_ordering_limit', function($number) { return 5; } );`
 
-Where 5 is the number of items to batch on each request (the default is 50). Note that this example uses PHP 5.3+ callback functions, so if you're still on PHP 5.2, you'll need to add a traditional callback.
+Where 5 is the number of items to batch on each request (the default is 50).
 
 = What happened to the drop down box that let me change the number of items on each page in the admin? =
 

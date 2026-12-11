@@ -3,7 +3,7 @@
  * Plugin Name:       Simple Page Ordering E2E Helpers
  * Description:       Test-only support plugin for the E2E suite. Loaded only by .wp-env.test.json.
  * Version:           1.0.0
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Author:            10up
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "342a46f17f8b5f3d8f0065ae277e2a9b",
+    "content-hash": "8444df878450ee86044df296b35f092f",
     "packages": [
         {
             "name": "10up/wp-compat-validation-tool",
@@ -2857,7 +2857,9 @@
     },
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": {},
+    "platform": {
+        "php": ">=8.2"
+    },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"
 }
