@@ -624,7 +624,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 				error_reporting( 0 );
 			}
 
-			global $wp_version, $wpdb;
+			global $wpdb;
 
 			$previd   = empty( $previd ) ? false : (int) $previd;
 			$nextid   = empty( $nextid ) ? false : (int) $nextid;
@@ -684,11 +684,6 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 				'suppress_filters'       => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters
 				'ignore_sticky_posts'    => true,
 			);
-
-			if ( version_compare( $wp_version, '4.0', '<' ) ) {
-				$siblings_query['orderby'] = 'menu_order title';
-				$siblings_query['order']   = 'ASC';
-			}
 
 			$siblings = new WP_Query( $siblings_query ); // fetch all the siblings (relative ordering)
 
