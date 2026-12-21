@@ -68,7 +68,7 @@ Head to the Pages list table and drag and drop pages to change the order. Refres
 ### Release instructions
 
 1. Branch: Starting from `develop`, cut a release branch named `release/X.Y.Z` for your changes.
-2. Version bump: Run `bin/version-bump.sh <major|minor|patch>` to bump the version number in `package.json`, `package-lock.json`, `readme.txt`, `simple-page-ordering.php` and `class-simple-page-ordering.php` if it does not already reflect the version being released.
+2. Version bump: Run `bin/version-bump.sh <major|minor|patch>` to bump the version number in `package.json`, `package-lock.json`, `readme.txt`, `simple-page-ordering.php` and `class-simple-page-ordering.php` if it does not already reflect the version being released. In `class-simple-page-ordering.php` update the plugin `SIMPLE_PAGE_ORDERING_VERSION` constant.
 3. Changelog: Populate the changelog entries in `readme.txt` and `CHANGELOG.md` with the log and to include the date of release.
 4. Props: update `CREDITS.md` file with any new contributors, confirm maintainers are accurate.
 5. New files: Check to be sure any new files/paths that are unnecessary in the production version are included in `.distignore`.
