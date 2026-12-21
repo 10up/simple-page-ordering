@@ -336,7 +336,13 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 				if ( false !== $script_asset ) {
 					$script_url = plugins_url( $script_name, __FILE__ );
-					wp_enqueue_script( 'simple-page-ordering', $script_url, $script_asset['dependencies'], $script_asset['version'], true );
+					wp_enqueue_script(
+						'simple-page-ordering',
+						$script_url,
+						array_merge( array( 'jquery', 'jquery-ui-sortable' ), $script_asset['dependencies'] ),
+						$script_asset['version'],
+						true
+					);
 
 					wp_localize_script(
 						'simple-page-ordering',

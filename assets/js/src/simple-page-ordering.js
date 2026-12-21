@@ -2,9 +2,6 @@ import '../../css/scss/simple-page-ordering.scss';
 
 import { decodeEntities } from '@wordpress/html-entities';
 
-// eslint-disable-next-line import/no-unresolved
-import 'jquery-ui-sortable';
-
 const sortable_post_table = jQuery('.wp-list-table tbody');
 function update_simple_ordering_callback(response) {
 	if (response === 'children') {
