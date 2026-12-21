@@ -1,10 +1,16 @@
 <?php
+/**
+ * The Simple_Page_Ordering class.
+ *
+ * @package simple-page-ordering
+ */
 
 namespace SimplePageOrdering;
 
 use stdClass;
 use WP_Error;
 use WP_Post;
+use WP_REST_Request;
 use WP_REST_Response;
 use WP_Query;
 
@@ -28,7 +34,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * @return null|Simple_Page_Ordering
 		 */
 		public static function get_instance() {
-			// Store the instance locally to avoid private static replication
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
 			if ( null === $instance ) {
@@ -143,7 +149,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 				self::redirect_to_referer();
 			}
 
-			// Find the previous page in the sibling tree
+			// Find the previous page in the sibling tree.
 			$key = array_key_first( $filtered_siblings );
 			if ( 0 === $key ) {
 				// It's the first page. Do nothing.
@@ -284,7 +290,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 				return;
 			}
 
-			// add view by menu order to views
+			// add view by menu order to views.
 			add_filter(
 				'views_' . $screen->id,
 				array(
@@ -319,7 +325,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		}
 
 		/**
-		 * when we load up our posts query, if we're actually sorting by menu order, initialize sorting scripts
+		 * When we load up our posts query, if we're actually sorting by menu order, initialize sorting scripts
 		 */
 		public static function wp() {
 			$orderby   = get_query_var( 'orderby' );
@@ -468,7 +474,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			// Check if the post being moved is a top level page.
 			$filtered_siblings = wp_list_filter( $siblings, array( 'ID' => $post->ID ) );
 			if ( ! empty( $filtered_siblings ) ) {
-				// Find the previous page in the sibling tree
+				// Find the previous page in the sibling tree.
 				$key = array_key_first( $filtered_siblings );
 				if ( 0 === $key ) {
 					// It's the first page, can't do anything.
@@ -500,7 +506,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * @return void
 		 */
 		public static function ajax_simple_page_ordering() {
-			// check and make sure we have what we need
+			// check and make sure we have what we need.
 			if ( empty( $_POST['id'] ) || ( ! isset( $_POST['previd'] ) && ! isset( $_POST['nextid'] ) ) ) {
 				die( - 1 );
 			}
@@ -552,7 +558,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 				die( -1 );
 			}
 
-			// check and make sure we have what we need
+			// check and make sure we have what we need.
 			$post_type = isset( $_POST['post_type'] ) ? sanitize_text_field( wp_unslash( $_POST['post_type'] ) ) : '';
 
 			if ( empty( $post_type ) ) {
@@ -636,37 +642,37 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			$start    = empty( $start ) ? 1 : (int) $start;
 			$excluded = empty( $excluded ) ? array( $post_id ) : array_filter( (array) $excluded, 'intval' );
 
-			$new_pos          = array(); // store new positions for ajax
+			$new_pos          = array(); // store new positions for ajax.
 			$updated_siblings = array();
 			$return_data      = new stdClass();
 
 			do_action( 'simple_page_ordering_pre_order_posts', $post, $start );
 
-			// attempt to get the intended parent... if either sibling has a matching parent ID, use that
+			// attempt to get the intended parent... if either sibling has a matching parent ID, use that.
 			$parent_id        = $post->post_parent;
 			$next_post_parent = $nextid ? wp_get_post_parent_id( $nextid ) : false;
 
-			if ( $previd === $next_post_parent ) {    // if the preceding post is the parent of the next post, move it inside
+			if ( $previd === $next_post_parent ) {    // if the preceding post is the parent of the next post, move it inside.
 				$parent_id = $next_post_parent;
-			} elseif ( $next_post_parent !== $parent_id ) {  // otherwise, if the next post's parent isn't the same as our parent, we need to study
+			} elseif ( $next_post_parent !== $parent_id ) {  // otherwise, if the next post's parent isn't the same as our parent, we need to study.
 				$prev_post_parent = $previd ? wp_get_post_parent_id( $previd ) : false;
 				if ( $prev_post_parent !== $parent_id ) {    // if the previous post is not our parent now, make it so!
 					$parent_id = ( false !== $prev_post_parent ) ? $prev_post_parent : $next_post_parent;
 				}
 			}
 
-			// if the next post's parent isn't our parent, it might as well be false (irrelevant to our query)
+			// if the next post's parent isn't our parent, it might as well be false (irrelevant to our query).
 			if ( $next_post_parent !== $parent_id ) {
 				$nextid = false;
 			}
 
-			$max_sortable_posts = (int) apply_filters( 'simple_page_ordering_limit', 50 );    // should reliably be able to do about 50 at a time
+			$max_sortable_posts = (int) apply_filters( 'simple_page_ordering_limit', 50 );    // should reliably be able to do about 50 at a time.
 
 			if ( $max_sortable_posts < 5 ) {    // don't be ridiculous!
 				$max_sortable_posts = 50;
 			}
 
-			// we need to handle all post stati, except trash (in case of custom stati)
+			// we need to handle all post stati, except trash (in case of custom stati).
 			$post_stati = get_post_stati(
 				array(
 					'show_in_admin_all_list' => true,
@@ -690,18 +696,18 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 				'ignore_sticky_posts'    => true,
 			);
 
-			$siblings = new WP_Query( $siblings_query ); // fetch all the siblings (relative ordering)
+			$siblings = new WP_Query( $siblings_query ); // fetch all the siblings (relative ordering).
 
-			// don't waste overhead of revisions on a menu order change (especially since they can't *all* be rolled back at once)
+			// don't waste overhead of revisions on a menu order change (especially since they can't *all* be rolled back at once).
 			remove_action( 'post_updated', 'wp_save_post_revision' );
 
 			foreach ( $siblings->posts as $sibling ) :
-				// don't handle the actual post
+				// don't handle the actual post.
 				if ( $sibling->ID === $post->ID ) {
 					continue;
 				}
 
-				// if this is the post that comes after our repositioned post, set our repositioned post position and increment menu order
+				// if this is the post that comes after our repositioned post, set our repositioned post position and increment menu order.
 				if ( $nextid === $sibling->ID ) {
 					self::update_moved_post( $post, $parent_id, $start );
 
@@ -715,13 +721,13 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 					++$start;
 				}
 
-				// if repositioned post has been set, and new items are already in the right order, we can stop
+				// if repositioned post has been set, and new items are already in the right order, we can stop.
 				if ( isset( $new_pos[ $post->ID ] ) && $sibling->menu_order >= $start ) {
 					$return_data->next = false;
 					break;
 				}
 
-				// set the menu order of the current sibling and increment the menu order
+				// set the menu order of the current sibling and increment the menu order.
 				if ( $sibling->menu_order !== $start ) {
 					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Deliberate; Caches are cleared after the loop.
 					$wpdb->update(
@@ -756,7 +762,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 				wp_cache_set_posts_last_changed();
 			}
 
-			// max per request
+			// max per request.
 			if ( ! isset( $return_data->next ) && $siblings->max_num_pages > 1 ) {
 				$return_data->next = array(
 					'id'       => $post->ID,
@@ -772,7 +778,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			do_action( 'simple_page_ordering_ordered_posts', $post, $new_pos );
 
 			if ( ! $return_data->next ) {
-				// if the moved post has children, we need to refresh the page (unless we're continuing)
+				// if the moved post has children, we need to refresh the page (unless we're continuing).
 				$children = new WP_Query(
 					array(
 						'posts_per_page'         => 1,
@@ -858,7 +864,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		/**
 		 * Checks to see if the current user has the capability to "edit others" for a post type
 		 *
-		 * @param string $post_type Post type name
+		 * @param string $post_type Post type name.
 		 *
 		 * @return bool True or false
 		 */
@@ -866,6 +872,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			$post_type_object = get_post_type_object( $post_type );
 			$edit_others_cap  = empty( $post_type_object ) ? 'edit_others_' . $post_type . 's' : $post_type_object->cap->edit_others_posts;
 
+			// phpcs:ignore WordPress.WP.Capabilities.Undetermined -- The capability comes from the post type.
 			return apply_filters( 'simple_page_ordering_edit_rights', current_user_can( $edit_others_cap ), $post_type );
 		}
 
@@ -931,7 +938,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * @param WP_REST_Request $request Full data about the request.
 		 * @return bool|WP_Error
 		 */
-		public static function rest_page_ordering_permissions_check( \WP_REST_Request $request ) {
+		public static function rest_page_ordering_permissions_check( WP_REST_Request $request ) {
 			$post_id = $request->get_param( 'id' );
 
 			// Ensure we have a logged in user that can edit the item.
@@ -965,7 +972,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 *
 		 * @param WP_REST_Request $request The REST request object.
 		 */
-		public static function rest_page_ordering( \WP_REST_Request $request ) {
+		public static function rest_page_ordering( WP_REST_Request $request ) {
 			$post_id  = empty( $request->get_param( 'id' ) ) ? false : (int) $request->get_param( 'id' );
 			$previd   = empty( $request->get_param( 'previd' ) ) ? false : (int) $request->get_param( 'previd' );
 			$nextid   = empty( $request->get_param( 'nextid' ) ) ? false : (int) $request->get_param( 'nextid' );

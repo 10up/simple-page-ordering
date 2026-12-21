@@ -25,6 +25,7 @@ export default [
 				// Core's inline editing script, on the same screen.
 				inlineEditPost: 'readonly',
 				jQuery: 'readonly',
+				Node: 'readonly',
 			},
 		},
 	},

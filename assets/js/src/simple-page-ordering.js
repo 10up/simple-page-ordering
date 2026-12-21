@@ -2,8 +2,8 @@ import '../../css/scss/simple-page-ordering.scss';
 
 import { decodeEntities } from '@wordpress/html-entities';
 
-const sortable_post_table = jQuery( '.wp-list-table tbody' );
-function update_simple_ordering_callback( response ) {
+const sortablePostTable = jQuery( '.wp-list-table tbody' );
+function updateSimpleOrderingCallback( response ) {
 	if ( response === 'children' ) {
 		window.location.reload();
 		return;
@@ -11,38 +11,36 @@ function update_simple_ordering_callback( response ) {
 
 	const changes = jQuery.parseJSON( response );
 
-	const { new_pos } = changes;
+	const { new_pos: newPos } = changes;
 
-	for ( const key in new_pos ) {
+	for ( const key in newPos ) {
 		if ( key === 'next' ) {
 			continue;
 		}
 
-		const inline_key = document.getElementById( `inline_${ key }` );
+		const inlineKey = document.getElementById( `inline_${ key }` );
 
-		if ( inline_key !== null && new_pos.hasOwnProperty( key ) ) {
-			const dom_menu_order = inline_key.querySelector( '.menu_order' );
+		if ( inlineKey !== null && newPos.hasOwnProperty( key ) ) {
+			const domMenuOrder = inlineKey.querySelector( '.menu_order' );
 
-			if ( undefined !== new_pos[ key ].menu_order ) {
-				if ( dom_menu_order !== null ) {
-					dom_menu_order.textContent = new_pos[ key ].menu_order;
+			if ( undefined !== newPos[ key ].menu_order ) {
+				if ( domMenuOrder !== null ) {
+					domMenuOrder.textContent = newPos[ key ].menu_order;
 				}
 
-				const dom_post_parent =
-					inline_key.querySelector( '.post_parent' );
-				if ( dom_post_parent !== null ) {
-					dom_post_parent.textContent = new_pos[ key ].post_parent;
+				const domPostParent = inlineKey.querySelector( '.post_parent' );
+				if ( domPostParent !== null ) {
+					domPostParent.textContent = newPos[ key ].post_parent;
 				}
 
-				let post_title = null;
-				const dom_post_title =
-					inline_key.querySelector( '.post_title' );
-				if ( dom_post_title !== null ) {
-					post_title = dom_post_title.innerHTML;
+				let postTitle = null;
+				const domPostTitle = inlineKey.querySelector( '.post_title' );
+				if ( domPostTitle !== null ) {
+					postTitle = domPostTitle.innerHTML;
 
 					// Convert emoji img tags back to Unicode emoji characters
 					// See: https://github.com/10up/simple-page-ordering/issues/205
-					post_title = post_title.replace(
+					postTitle = postTitle.replace(
 						/<img[^>]*class="emoji"[^>]*alt="([^"]*)"[^>]*>/g,
 						'$1'
 					);
@@ -50,24 +48,24 @@ function update_simple_ordering_callback( response ) {
 
 				// WordPress 7.1+ renders the depth dashes as aria-hidden spans before the
 				// title link; older versions put them inside the link.
-				const pads_outside_link =
+				const padsOutsideLink =
 					document.querySelector(
 						'.wp-list-table .row-title[aria-describedby], .wp-list-table th.column-primary[scope="row"]'
 					) !== null;
 
 				let dashes = 0;
-				while ( ! pads_outside_link && dashes < new_pos[ key ].depth ) {
-					post_title = `&mdash; ${ post_title }`;
+				while ( ! padsOutsideLink && dashes < newPos[ key ].depth ) {
+					postTitle = `&mdash; ${ postTitle }`;
 					dashes++;
 				}
-				const dom_row_title =
-					inline_key.parentNode.querySelector( '.row-title' );
-				if ( dom_row_title !== null && post_title !== null ) {
-					dom_row_title.innerHTML = decodeEntities( post_title );
+				const domRowTitle =
+					inlineKey.parentNode.querySelector( '.row-title' );
+				if ( domRowTitle !== null && postTitle !== null ) {
+					domRowTitle.innerHTML = decodeEntities( postTitle );
 
-					if ( pads_outside_link ) {
+					if ( padsOutsideLink ) {
 						// Remove the current dashes, then add one per level of the new depth.
-						let previous = dom_row_title.previousSibling;
+						let previous = domRowTitle.previousSibling;
 						while (
 							previous !== null &&
 							( previous.nodeType === Node.TEXT_NODE ||
@@ -82,18 +80,18 @@ function update_simple_ordering_callback( response ) {
 
 						for (
 							let depth = 0;
-							depth < new_pos[ key ].depth;
+							depth < newPos[ key ].depth;
 							depth++
 						) {
 							const pad = document.createElement( 'span' );
 							pad.setAttribute( 'aria-hidden', 'true' );
 							pad.textContent = '—';
-							dom_row_title.before( pad, ' ' );
+							domRowTitle.before( pad, ' ' );
 						}
 					}
 				}
-			} else if ( dom_menu_order !== null ) {
-				dom_menu_order.textContent = new_pos[ key ];
+			} else if ( domMenuOrder !== null ) {
+				domMenuOrder.textContent = newPos[ key ];
 			}
 		}
 	}
@@ -110,18 +108,18 @@ function update_simple_ordering_callback( response ) {
 				_wpnonce: window.simple_page_ordering_localized_data._wpnonce,
 				excluded: JSON.stringify( changes.next.excluded ),
 			},
-			update_simple_ordering_callback
+			updateSimpleOrderingCallback
 		);
 	} else {
 		jQuery( '.spo-updating-row' )
 			.removeClass( 'spo-updating-row' )
 			.find( '.check-column' )
 			.removeClass( 'spinner is-active' );
-		sortable_post_table.removeClass( 'spo-updating' ).sortable( 'enable' );
+		sortablePostTable.removeClass( 'spo-updating' ).sortable( 'enable' );
 	}
 }
 
-sortable_post_table.sortable( {
+sortablePostTable.sortable( {
 	items: '> tr',
 	cursor: 'move',
 	axis: 'y',
@@ -134,8 +132,8 @@ sortable_post_table.sortable( {
 		jQuery( document ).keydown( function ( e ) {
 			const key = e.key || e.keyCode;
 			if ( key === 'Escape' || key === 'Esc' || key === 27 ) {
-				sortable_post_table.sortable( 'option', 'preventUpdate', true );
-				sortable_post_table.sortable( 'cancel' );
+				sortablePostTable.sortable( 'option', 'preventUpdate', true );
+				sortablePostTable.sortable( 'cancel' );
 			}
 		} );
 	},
@@ -155,20 +153,20 @@ sortable_post_table.sortable( {
 		return ui;
 	},
 	stop( e, ui ) {
-		if ( sortable_post_table.sortable( 'option', 'preventUpdate' ) ) {
-			sortable_post_table.sortable( 'option', 'preventUpdate', false );
+		if ( sortablePostTable.sortable( 'option', 'preventUpdate' ) ) {
+			sortablePostTable.sortable( 'option', 'preventUpdate', false );
 		}
 
 		// remove fixed widths
 		ui.item.children().css( 'width', '' );
 	},
 	update( e, ui ) {
-		if ( sortable_post_table.sortable( 'option', 'preventUpdate' ) ) {
-			sortable_post_table.sortable( 'option', 'preventUpdate', false );
+		if ( sortablePostTable.sortable( 'option', 'preventUpdate' ) ) {
+			sortablePostTable.sortable( 'option', 'preventUpdate', false );
 			return;
 		}
 
-		sortable_post_table.sortable( 'disable' ).addClass( 'spo-updating' );
+		sortablePostTable.sortable( 'disable' ).addClass( 'spo-updating' );
 		ui.item.addClass( 'spo-updating-row' );
 		ui.item.find( '.check-column' ).addClass( 'spinner is-active' );
 
@@ -196,19 +194,17 @@ sortable_post_table.sortable( {
 				nextid: nextpostid,
 				_wpnonce: window.simple_page_ordering_localized_data._wpnonce,
 			},
-			update_simple_ordering_callback
+			updateSimpleOrderingCallback
 		);
 
 		// fix cell colors
-		const table_rows = document.querySelectorAll( 'tr.iedit' );
-		let table_row_count = table_rows.length;
-		while ( table_row_count-- ) {
-			if ( table_row_count % 2 === 0 ) {
-				jQuery( table_rows[ table_row_count ] ).addClass( 'alternate' );
+		const tableRows = document.querySelectorAll( 'tr.iedit' );
+		let tableRowCount = tableRows.length;
+		while ( tableRowCount-- ) {
+			if ( tableRowCount % 2 === 0 ) {
+				jQuery( tableRows[ tableRowCount ] ).addClass( 'alternate' );
 			} else {
-				jQuery( table_rows[ table_row_count ] ).removeClass(
-					'alternate'
-				);
+				jQuery( tableRows[ tableRowCount ] ).removeClass( 'alternate' );
 			}
 		}
 	},
@@ -218,7 +214,7 @@ jQuery( function () {
 	// set up click handler for order reset link
 	jQuery( '#simple-page-ordering-reset' ).on( 'click', function ( e ) {
 		e.preventDefault();
-		const post_type = jQuery( this ).data( 'posttype' );
+		const postType = jQuery( this ).data( 'posttype' );
 		if (
 			// eslint-disable-next-line no-alert
 			window.confirm(
@@ -229,7 +225,7 @@ jQuery( function () {
 				window.ajaxurl,
 				{
 					action: 'reset_simple_page_ordering',
-					post_type,
+					post_type: postType,
 					_wpnonce:
 						window.simple_page_ordering_localized_data._wpnonce,
 				},
