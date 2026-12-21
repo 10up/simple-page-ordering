@@ -11,3 +11,5 @@ dist/
 .wp-env.test.override.json
 /tests/.phpunit.result.cache
 eslint-report.json
+/tests/_output/*
+!/tests/_output/.gitkeep
