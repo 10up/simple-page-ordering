@@ -54,6 +54,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 		/**
 		 * Handles registering hooks that initialize this plugin.
+		 *
+		 * @return void
 		 */
 		public static function add_actions() {
 			add_action( 'load-edit.php', array( __CLASS__, 'load_edit_screen' ) );
@@ -74,6 +76,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * exists, the post becomes a top level page.
 		 *
 		 * @param int $post_id The post ID.
+		 *
+		 * @return void
 		 */
 		public static function handle_move_under_grandparent( $post_id ) {
 			$post = get_post( $post_id );
@@ -120,6 +124,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * tree.
 		 *
 		 * @param int $post_id The post ID.
+		 *
+		 * @return void
 		 */
 		public static function handle_move_under_sibling( $post_id ) {
 			$post = get_post( $post_id );
@@ -172,6 +178,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 		/**
 		 * Redirect the user after modifying the post parent.
+		 *
+		 * @return never
 		 */
 		public static function redirect_to_referer() {
 			global $post_type;
@@ -202,9 +210,10 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * @param string $post_type Post type to walk.
 		 *
 		 * @return array {
-		 *    @type WP_Post[] $top_level_pages Top level pages.
-		 *    @type WP_Post[] $children_pages  Children pages.
+		 *    @type WP_Post[]   $top_level_pages Top level pages.
+		 *    @type WP_Post[][] $children_pages  Children pages, keyed by parent ID.
 		 * }
+		 * @phpstan-return array{top_level_pages: WP_Post[], children_pages: WP_Post[][]}
 		 */
 		public static function get_walked_pages( $post_type = 'page' ) {
 			global $wpdb;
@@ -246,6 +255,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 		/**
 		 * Loads the plugin textdomain
+		 *
+		 * @return void
 		 */
 		public static function load_textdomain() {
 			_deprecated_function( __METHOD__, '2.8.0' );
@@ -274,6 +285,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 		/**
 		 * Load up page ordering scripts for the edit screen
+		 *
+		 * @return void
 		 */
 		public static function load_edit_screen() {
 			$screen    = get_current_screen();
@@ -301,13 +314,15 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			add_action( 'pre_get_posts', array( __CLASS__, 'filter_query' ) );
 			add_action( 'wp', array( __CLASS__, 'wp' ) );
 			add_action( 'admin_head', array( __CLASS__, 'admin_head' ) );
-			add_action( 'page_row_actions', array( __CLASS__, 'page_row_actions' ), 10, 2 );
+			add_filter( 'page_row_actions', array( __CLASS__, 'page_row_actions' ), 10, 2 );
 		}
 
 		/**
 		 * This is to enable pagination.
 		 *
 		 * @param WP_Query $query The WP_Query instance (passed by reference).
+		 *
+		 * @return void
 		 */
 		public static function filter_query( $query ) {
 			if ( ! $query->is_main_query() ) {
@@ -326,6 +341,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 		/**
 		 * When we load up our posts query, if we're actually sorting by menu order, initialize sorting scripts
+		 *
+		 * @return void
 		 */
 		public static function wp() {
 			$orderby   = get_query_var( 'orderby' );
@@ -377,6 +394,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 		/**
 		 * Add page ordering help to the help tab
+		 *
+		 * @return void
 		 */
 		public static function admin_head() {
 			$screen    = get_current_screen();
@@ -402,8 +421,10 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 *
 		 * This adds the actions to change the parent/child relationships.
 		 *
-		 * @param array   $actions An array of row action links.
-		 * @param WP_Post $post    The post object.
+		 * @param string[] $actions An array of row action links.
+		 * @param WP_Post  $post    The post object.
+		 *
+		 * @return string[]
 		 */
 		public static function page_row_actions( $actions, $post ) {
 			$post = get_post( $post );
@@ -522,7 +543,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			$nextid  = empty( $_POST['nextid'] ) ? false : (int) $_POST['nextid'];
 			$start   = empty( $_POST['start'] ) ? 1 : (int) $_POST['start'];
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized after json_decode.
-			$excluded = empty( $_POST['excluded'] ) ? array( $post_id ) : array_filter( json_decode( wp_unslash( $_POST['excluded'] ), true ), 'intval' );
+			$excluded = empty( $_POST['excluded'] ) ? array( $post_id ) : array_filter( json_decode( wp_unslash( $_POST['excluded'] ), true ), static fn( $id ) => 0 !== intval( $id ) );
 
 			// real post?
 			$post = empty( $post_id ) ? false : get_post( (int) $post_id );
@@ -618,7 +639,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * @param int   $previd   The previous post ID.
 		 * @param int   $nextid   The next post ID.
 		 * @param int   $start    The start index.
-		 * @param array $excluded Array of post IDs.
+		 * @param int[] $excluded Array of post IDs.
 		 *
 		 * @return object|WP_Error|"children"
 		 */
@@ -640,7 +661,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			$previd   = empty( $previd ) ? false : (int) $previd;
 			$nextid   = empty( $nextid ) ? false : (int) $nextid;
 			$start    = empty( $start ) ? 1 : (int) $start;
-			$excluded = empty( $excluded ) ? array( $post_id ) : array_filter( (array) $excluded, 'intval' );
+			$excluded = empty( $excluded ) ? array( $post_id ) : array_filter( (array) $excluded, static fn( $id ) => 0 !== intval( $id ) );
 
 			$new_pos          = array(); // store new positions for ajax.
 			$updated_siblings = array();
@@ -812,6 +833,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * @param WP_Post $post       The post being moved.
 		 * @param int     $parent_id  The new post parent.
 		 * @param int     $menu_order The new menu order.
+		 *
+		 * @return void
 		 */
 		private static function update_moved_post( $post, $parent_id, $menu_order ) {
 			$preserve_content = static function ( $data, $postarr ) use ( $post ) {
@@ -844,9 +867,9 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		/**
 		 * Append a sort by order link to the post actions
 		 *
-		 * @param array $views An array of available list table views.
+		 * @param string[] $views An array of available list table views.
 		 *
-		 * @return array
+		 * @return string[]
 		 */
 		public static function sort_by_order_link( $views ) {
 			$class        = ( get_query_var( 'orderby' ) === 'menu_order title' ) ? 'current' : '';
@@ -878,6 +901,8 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 
 		/**
 		 * Registers the API endpoint for sorting from the REST endpoint
+		 *
+		 * @return void
 		 */
 		public static function rest_api_init() {
 			register_rest_route(
@@ -971,13 +996,15 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 		 * Handle REST page sorting
 		 *
 		 * @param WP_REST_Request $request The REST request object.
+		 *
+		 * @return WP_REST_Response|WP_Error
 		 */
 		public static function rest_page_ordering( WP_REST_Request $request ) {
 			$post_id  = empty( $request->get_param( 'id' ) ) ? false : (int) $request->get_param( 'id' );
 			$previd   = empty( $request->get_param( 'previd' ) ) ? false : (int) $request->get_param( 'previd' );
 			$nextid   = empty( $request->get_param( 'nextid' ) ) ? false : (int) $request->get_param( 'nextid' );
 			$start    = empty( $request->get_param( 'start' ) ) ? 1 : (int) $request->get_param( 'start' );
-			$excluded = empty( $request->get_param( 'excluded' ) ) ? array( $request->get_param( 'id' ) ) : array_filter( (array) json_decode( $request->get_param( 'excluded' ) ), 'intval' );
+			$excluded = empty( $request->get_param( 'excluded' ) ) ? array( $request->get_param( 'id' ) ) : array_filter( (array) json_decode( $request->get_param( 'excluded' ) ), static fn( $id ) => 0 !== intval( $id ) );
 
 			// Check and make sure we have what we need.
 			if ( false === $post_id || ( false === $previd && false === $nextid ) ) {
