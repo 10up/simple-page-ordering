@@ -327,7 +327,6 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			$post_type = $screen->post_type ?? 'post';
 
 			if ( ( is_string( $orderby ) && 0 === strpos( $orderby, 'menu_order' ) ) || ( isset( $orderby['menu_order'] ) && 'ASC' === $orderby['menu_order'] ) ) {
-
 				$script_name       = 'dist/js/simple-page-ordering.js';
 				$script_asset_path = plugin_dir_path( __FILE__ ) . 'dist/js/simple-page-ordering.asset.php';
 				$script_asset      = file_exists( $script_asset_path )
@@ -749,7 +748,6 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 					);
 					++$start;
 				}
-
 			endforeach;
 
 			// Clear the post caches for the siblings updated above.
@@ -996,5 +994,4 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 	}
 
 	Simple_Page_Ordering::get_instance();
-
 endif;
