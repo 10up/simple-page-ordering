@@ -623,7 +623,7 @@ if ( ! class_exists( 'Simple_Page_Ordering' ) ) :
 			 * other related caches. This is much more expensive than necessary for clearing the menu
 			 * order cache.
 			 */
-			if ( empty( $_wp_suspend_cache_invalidation ) ) {
+			if ( empty( $GLOBALS['_wp_suspend_cache_invalidation'] ) ) {
 				// Clear the post caches.
 				wp_cache_delete_multiple( $post_ids, 'posts' );
 				wp_cache_set_posts_last_changed();
