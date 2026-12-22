@@ -8,34 +8,26 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
-    "@wordpress/dependency-extraction-webpack-plugin": "^5.1.0",
-    "@wordpress/e2e-test-utils-playwright": "3.3.0",
-    "@wordpress/env": "12.2.0",
-    "@wordpress/eslint-plugin": "^17.5.0",
-    "10up-toolkit": "^7.0.0",
-    "prettier": "^3.3.2"
+    "@playwright/test": "1.66.1",
+    "@wordpress/e2e-test-utils-playwright": "3.5.1",
+    "@wordpress/env": "12.4.1",
+    "@wordpress/scripts": "38.0.1",
+    "mini-css-extract-plugin": "2.10.2"
   },
   "scripts": {
-    "env": "wp-env",
-    "env:start": "wp-env start",
-    "env:stop": "wp-env stop",
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
+    "lint:js": "wp-scripts lint-js assets/js tests/e2e webpack.config.js",
+    "lint:js:fix": "wp-scripts lint-js assets/js tests/e2e webpack.config.js --fix",
+    "lint:css": "wp-scripts lint-style 'assets/css/**/*.scss'",
+    "lint:css:fix": "wp-scripts lint-style 'assets/css/**/*.scss' --fix",
     "wp-env": "wp-env",
+    "wp-env:cli": "wp-env run cli --env-cwd=wp-content/plugins/simple-page-ordering",
     "wp-env:test": "wp-env --config=.wp-env.test.json",
     "test:php": "wp-env --config=.wp-env.test.json run cli --env-cwd=wp-content/plugins/simple-page-ordering vendor/bin/phpunit -c phpunit.xml.dist",
     "test:php:multisite": "wp-env --config=.wp-env.test.json run cli --env-cwd=wp-content/plugins/simple-page-ordering env WP_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist",
-    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
-    "test:e2e:debug": "playwright test --config tests/e2e/playwright.config.ts --ui",
-    "build": "10up-toolkit build",
-    "dev": "10up-toolkit build --watch",
-    "format-js": "10up-toolkit format-js",
-    "lint-js": "10up-toolkit lint-js"
-  },
-  "10up-toolkit": {
-    "devURL": "https://simple-page-ordering.test",
-    "entry": {
-      "simple-page-ordering": "./assets/js/src/simple-page-ordering.js"
-    }
+    "test:e2e": "wp-scripts test-playwright --wp-env-config=.wp-env.test.json --config tests/e2e/playwright.config.ts",
+    "test:e2e:debug": "wp-scripts test-playwright --wp-env-config=.wp-env.test.json --config tests/e2e/playwright.config.ts --ui"
   },
   "dependencies": {
     "@wordpress/html-entities": "^3.50.0"

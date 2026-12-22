@@ -1,7 +1,10 @@
 .wp-list-table {
+
 	.ui-sortable {
+
 		tr {
 			cursor: move;
+
 			&.inline-editor {
 				cursor: default;
 			}
@@ -9,6 +12,7 @@
 	}
 
 	.spo-updating {
+
 		tr {
 			cursor: default;
 		}
@@ -16,7 +20,7 @@
 
 	.ui-sortable-placeholder {
 		outline: 1px dashed #bbb;
-		background: #F1F1F1;
+		background: #f1f1f1;
 		visibility: visible !important;
 	}
 
@@ -27,6 +31,7 @@
 }
 
 .spo-updating-row {
+
 	.check-column {
 		display: table-cell; // reset from core .spinner
 		float: none; // reset from core .spinner
