@@ -59,7 +59,9 @@ export async function dragRow(
 ): Promise< void > {
 	// Keep the rows away from the viewport edges, where jQuery UI Sortable
 	// scrolls the page mid-drag and the row lands further than intended.
-	await source.evaluate( ( row ) => row.scrollIntoView( { block: 'center' } ) );
+	await source.evaluate( ( row ) =>
+		row.scrollIntoView( { block: 'center' } )
+	);
 
 	const sourceBox = await source.boundingBox();
 	const targetBox = await target.boundingBox();

@@ -57,19 +57,25 @@ test.describe( 'Page order change', () => {
 
 		await dragRow( page, rows.nth( 0 ), rows.nth( 1 ) );
 
-		await expect.poll( () => readRowTitle( rows.nth( 0 ) ) ).toBe( secondTitle );
-		await expect.poll( () => readRowTitle( rows.nth( 1 ) ) ).toBe( firstTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 0 ) ) )
+			.toBe( secondTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 1 ) ) )
+			.toBe( firstTitle );
 
 		// The new order is saved.
 		await page.reload();
-		await expect.poll( () => readRowTitle( rows.nth( 0 ) ) ).toBe( secondTitle );
-		await expect.poll( () => readRowTitle( rows.nth( 1 ) ) ).toBe( firstTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 0 ) ) )
+			.toBe( secondTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 1 ) ) )
+			.toBe( firstTitle );
 	} );
 
 	test( 'can change child pages order', async ( { page } ) => {
-		const firstChild = page.locator(
-			'.wp-list-table .level-0 + .level-1'
-		);
+		const firstChild = page.locator( '.wp-list-table .level-0 + .level-1' );
 		const secondChild = page.locator(
 			'.wp-list-table .level-0 + .level-1 + .level-1'
 		);
@@ -78,13 +84,21 @@ test.describe( 'Page order change', () => {
 
 		await dragRow( page, firstChild, secondChild );
 
-		await expect.poll( () => readRowTitle( firstChild ) ).toBe( secondTitle );
-		await expect.poll( () => readRowTitle( secondChild ) ).toBe( firstTitle );
+		await expect
+			.poll( () => readRowTitle( firstChild ) )
+			.toBe( secondTitle );
+		await expect
+			.poll( () => readRowTitle( secondChild ) )
+			.toBe( firstTitle );
 
 		// The new order is saved.
 		await page.reload();
-		await expect.poll( () => readRowTitle( firstChild ) ).toBe( secondTitle );
-		await expect.poll( () => readRowTitle( secondChild ) ).toBe( firstTitle );
+		await expect
+			.poll( () => readRowTitle( firstChild ) )
+			.toBe( secondTitle );
+		await expect
+			.poll( () => readRowTitle( secondChild ) )
+			.toBe( firstTitle );
 	} );
 
 	test( 'can preserve emojis in page titles during reordering', async ( {

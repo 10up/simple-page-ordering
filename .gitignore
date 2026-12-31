@@ -1,13 +1,25 @@
-.DS_Store
-.eslintcache
-localization
-node_modules
-vendor
+# Dependencies (10up-lib/ is installed by Composer)
+/node_modules/
+/vendor/
+/10up-lib/
+
+# Build output
+/dist/
+/localization/
+
+# Release packages
+/release/
+/simple-page-ordering.zip
+
+# Test output
+/artifacts/
+/tests/_output/*
+!/tests/_output/.gitkeep
+.phpunit.result.cache
+
+# Local overrides
 .wp-env.override.json
-dist/
-10up-lib/
-/artifacts
-/release
 .wp-env.test.override.json
-/tests/.phpunit.result.cache
-eslint-report.json
+
+# OS files
+.DS_Store

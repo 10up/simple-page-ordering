@@ -82,9 +82,9 @@ test.describe( 'Reset page order', () => {
 		const reset = page.waitForResponse(
 			( response ) =>
 				response.url().includes( '/wp-admin/admin-ajax.php' ) &&
-				new URLSearchParams(
-					response.request().postData() ?? ''
-				).get( 'action' ) === 'reset_simple_page_ordering'
+				new URLSearchParams( response.request().postData() ?? '' ).get(
+					'action'
+				) === 'reset_simple_page_ordering'
 		);
 		const reloaded = page.waitForEvent( 'load' );
 		await page.locator( '#simple-page-ordering-reset' ).click();

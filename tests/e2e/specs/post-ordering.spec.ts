@@ -34,12 +34,20 @@ test.describe( 'Post order change', () => {
 
 		await dragRow( page, rows.nth( 0 ), rows.nth( 1 ) );
 
-		await expect.poll( () => readRowTitle( rows.nth( 0 ) ) ).toBe( secondTitle );
-		await expect.poll( () => readRowTitle( rows.nth( 1 ) ) ).toBe( firstTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 0 ) ) )
+			.toBe( secondTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 1 ) ) )
+			.toBe( firstTitle );
 
 		// The new order is saved.
 		await page.reload();
-		await expect.poll( () => readRowTitle( rows.nth( 0 ) ) ).toBe( secondTitle );
-		await expect.poll( () => readRowTitle( rows.nth( 1 ) ) ).toBe( firstTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 0 ) ) )
+			.toBe( secondTitle );
+		await expect
+			.poll( () => readRowTitle( rows.nth( 1 ) ) )
+			.toBe( firstTitle );
 	} );
 } );

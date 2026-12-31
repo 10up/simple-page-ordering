@@ -160,7 +160,10 @@ test.describe( 'Ordering requests', () => {
 			);
 		} );
 
-		test( 'cannot reset the page order', async ( { page, requestUtils } ) => {
+		test( 'cannot reset the page order', async ( {
+			page,
+			requestUtils,
+		} ) => {
 			const nonce = await page.evaluate(
 				() =>
 					( window as any ).simple_page_ordering_localized_data
@@ -203,7 +206,11 @@ test.describe( 'Ordering requests', () => {
 		} );
 
 		expect( reorder ).toBe( '' );
-		expect( await menuOrder( requestUtils, 'pages', pages[ 0 ] ) ).toBe( 1 );
-		expect( await menuOrder( requestUtils, 'pages', pages[ 1 ] ) ).toBe( 2 );
+		expect( await menuOrder( requestUtils, 'pages', pages[ 0 ] ) ).toBe(
+			1
+		);
+		expect( await menuOrder( requestUtils, 'pages', pages[ 1 ] ) ).toBe(
+			2
+		);
 	} );
 } );
